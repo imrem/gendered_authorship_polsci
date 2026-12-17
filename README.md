@@ -2,7 +2,7 @@
 
 Interactive dashboard accompanying
 
-> Gahn, Christina, and Michael Imre. "Mechanical Change or Systematic Disparity? Gendered Authorship in Political Science Publishing Across Five Decades." *Perspectives on Politics* (forthcoming).
+> Gahn, Christina, and Michael Imre. "[Mechanical Change or Systematic Disparity? Gendered Authorship in Political Science Publishing Across Five Decades.](https://doi.org/10.1017/S153759272610680X)" *Perspectives on Politics*.
 
 **Live app: <https://imrem.github.io/gendered_authorship_polsci/>**
 
