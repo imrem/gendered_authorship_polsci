@@ -4,6 +4,9 @@ library(dplyr)
 library(scales)
 library(shinyBS)
 
+paper_url <- "https://doi.org/10.1017/S153759272610680X"
+data_url  <- "https://doi.org/10.7910/DVN/HQS0OP"
+
 team_v1 <- readRDS("team_type_v1.RDS")
 team_v2 <- readRDS("team_type_v2.RDS")
 gender_v1 <- readRDS("gender_trend_v1.RDS")
@@ -49,8 +52,15 @@ ui <- fluidPage(
   ),
   tags$p(
     class = "text-muted", style = "margin: 0 0 15px 0;",
-    "Companion to “Mechanical Change or Systematic Disparity? Gendered Authorship in Political Science Publishing Across Five Decades” by Christina Gahn and Michael Imre, ",
-    tags$em("Perspectives on Politics"), " (forthcoming)"
+    "Companion to ",
+    tags$a(href = paper_url, target = "_blank", rel = "noopener",
+           "“Mechanical Change or Systematic Disparity? Gendered Authorship in Political Science Publishing Across Five Decades”"),
+    " by Christina Gahn and Michael Imre, ",
+    tags$em("Perspectives on Politics", .noWS = "after"), ". ",
+    "Replication data: ",
+    tags$a(href = data_url, target = "_blank", rel = "noopener",
+           "doi.org/10.7910/DVN/HQS0OP", .noWS = "after"),
+    "."
   ),
   sidebarLayout(
     sidebarPanel(
@@ -198,9 +208,15 @@ server <- function(input, output, session) {
   help_modal <- modalDialog(
     title = "How to Use This App",
     tags$p("This dashboard accompanies the article ",
-           tags$b("“Mechanical Change or Systematic Disparity? Gendered Authorship in Political Science Publishing Across Five Decades”"),
-           " by Christina Gahn and Michael Imre, forthcoming in ", tags$em("Perspectives on Politics", .noWS = "after"),
-           ", and visualises the gender composition of authors in political science journals over time."),
+           tags$a(href = paper_url, target = "_blank", rel = "noopener",
+                  tags$b("“Mechanical Change or Systematic Disparity? Gendered Authorship in Political Science Publishing Across Five Decades”")),
+           " by Christina Gahn and Michael Imre, published in ",
+           tags$em("Perspectives on Politics", .noWS = "after"),
+           ", and visualises the gender composition of authors in political science journals over time. ",
+           "The replication data are available on ",
+           tags$a(href = data_url, target = "_blank", rel = "noopener",
+                  "Harvard Dataverse", .noWS = "after"),
+           "."),
     tags$hr(),
     tags$h4("Display Options"),
     tags$p("Use the ", tags$b("Display mode"), " selector to switch between visualisations."),
